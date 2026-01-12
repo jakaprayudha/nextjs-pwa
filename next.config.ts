@@ -1,7 +1,22 @@
 import type { NextConfig } from "next";
+// @ts-ignore
+import withPWA from "next-pwa";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  reactStrictMode: true,
+
+  // aktifkan ini agar error Turbopack hilang
+  turbopack: {},
+
+  // tetap gunakan webpack agar next-pwa berjalan
+  webpack: (config) => {
+    return config;
+  },
 };
 
-export default nextConfig;
+// bungkus dengan PWA
+export default withPWA({
+  dest: "public",
+  register: true,
+  skipWaiting: true,
+})(nextConfig);
